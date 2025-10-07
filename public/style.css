@@ -1,0 +1,818 @@
+/* --- GLOBAL STYLES & VARIABLES (Adjusted for dark theme) --- */
+:root {
+    --primary-color: #ff6600; /* Vibrant Orange/Red for accents */
+    --secondary-color: #ffcc00; /* Golden Yellow for highlights */
+    --dark-bg: #080808;       /* Deep dark background */
+    --mid-dark-bg: #111;      /* Slightly lighter dark background for sections */
+    --light-text: #fff;
+    --subtle-text: #ddd;
+    --border-color: rgba(255, 255, 255, 0.1);
+}
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Inter", sans-serif; /* Using Inter as specified */
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--dark-bg);
+    color: var(--light-text);
+    overflow-x: hidden;
+    line-height: 1.6;
+}
+
+#nav{
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    padding: 0;
+    margin: 0;
+}
+
+.container {
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 0 8%; /* Adjusted padding for sections */
+}
+
+h1, h2, h3 {
+    font-family: "Inter", sans-serif; /* Sticking with Inter, or change to a more impactful font if desired */
+    letter-spacing: 1px;
+    font-weight: 800; /* Bold headings */
+}
+
+h2 {
+    font-size: 3rem;
+    text-align: center;
+    margin-bottom: 40px;
+    color: var(--secondary-color); /* Golden color for main headings */
+    text-shadow: 0 0 10px rgba(255, 204, 0, 0.5); /* Subtle glow */
+    position: relative;
+    padding-bottom: 10px;
+}
+
+h2::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 4px;
+    background-color: var(--primary-color);
+    border-radius: 2px;
+}
+
+section {
+    padding: 70px 0; /* Consistent section padding */
+}
+
+.btn {
+    display: inline-block;
+    padding: 15px 35px;
+    background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+    color: #fff;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 1.1rem;
+    font-weight: 600;
+    box-shadow: 0 0 15px rgba(255, 102, 0, 0.5);
+    transition: all 0.3s ease;
+    text-decoration: none; /* Ensure buttons are not underlined */
+}
+
+.btn:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 25px rgba(255, 204, 0, 0.7);
+}
+
+/* --- HEADER --- */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 8%;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    backdrop-filter: blur(12px);
+    background: rgba(0, 0, 0, 0.4);
+    border-bottom: 1px solid var(--border-color);
+}
+
+header .logo { /* Assuming you want the logo img directly as the link */
+    height: 60px; /* Adjust as per your HTML logo size */
+    width: auto;
+}
+
+header nav a {
+    margin-left: 25px;
+    text-decoration: none;
+    color: var(--subtle-text);
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+header nav a:hover {
+    color: var(--primary-color);
+    text-shadow: 0 0 8px var(--primary-color);
+}
+
+/* --- HERO SECTION --- */
+.hero {
+    text-align: center;
+    padding: 120px 20px;
+    /* Use 'unnamedl.png' as per your HTML if available, otherwise a placeholder */
+    background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.9)), url('unnamedl.png') center/cover no-repeat;
+    color: var(--light-text);
+    height: 90vh; /* Make hero section taller */
+    display: flex; /* Center content vertically */
+    align-items: center;
+    justify-content: center;
+}
+
+.hero-content h1 {
+    font-size: 3.8rem; /* Adjusted for better fit */
+    color: var(--secondary-color);
+    text-shadow: 0 0 15px var(--primary-color);
+    margin-bottom: 15px;
+    animation: fadeIn 1.5s ease-in;
+}
+
+.hero-content p {
+    font-size: 1.2rem;
+    color: var(--subtle-text);
+    text-shadow: 1px 1px 6px #000;
+    margin-bottom: 30px;
+}
+
+/* --- ABOUT SECTION --- */
+.about {
+    background: var(--mid-dark-bg);
+    border-top: 1px solid #222;
+}
+
+.about h2 {
+    color: var(--secondary-color);
+    font-size: 2.5rem; /* Consistent heading size */
+    margin-bottom: 20px;
+}
+
+.about p {
+    color: var(--subtle-text);
+    max-width: 800px;
+    margin: 0 auto;
+    font-size: 1.1rem;
+    line-height: 1.7;
+}
+
+/* --- FEATURES (WHY CHOOSE US) SECTION --- */
+.features {
+    background: var(--dark-bg);
+    padding-bottom: 80px; /* Add some space below */
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    text-align: center;
+    margin-top: 40px;
+}
+
+.feature-card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 30px 20px;
+    backdrop-filter: blur(8px);
+    transition: 0.3s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 0 20px rgba(255, 102, 0, 0.3);
+}
+
+.feature-card i {
+    font-size: 3.5rem;
+    color: var(--primary-color);
+    text-shadow: 0 0 10px rgba(255, 102, 0, 0.5);
+    margin-bottom: 20px;
+}
+
+.feature-card h3 {
+    font-size: 1.8rem;
+    color: var(--light-text);
+    margin-bottom: 10px;
+}
+
+.feature-card p {
+    color: var(--subtle-text);
+    font-size: 0.95rem;
+}
+
+
+/* --- PRODUCTS SECTION --- */
+.products {
+    background: var(--mid-dark-bg);
+}
+
+.products h2 {
+    color: var(--secondary-color);
+    margin-bottom: 40px;
+    font-size: 2.5rem; /* Consistent heading size */
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 25px;
+}
+
+.card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 20px;
+    backdrop-filter: blur(8px);
+    transition: 0.3s;
+    text-align: center;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 0 15px var(--primary-color);
+}
+
+.card img {
+    width: 100%;
+    height: 180px; /* Consistent image height */
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 15px;
+}
+
+.card h3 {
+    margin-bottom: 8px;
+    color: var(--light-text);
+    font-weight: 600;
+    font-size: 1.4rem;
+}
+
+.card p {
+    color: var(--secondary-color);
+    font-weight: 500;
+    font-size: 1.1rem;
+}
+
+/* --- OFFERS SECTION --- */
+.offers {
+    background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+    color: #000; /* Text will be dark on this bright background */
+    padding: 60px 8%; /* Increased padding */
+    text-align: center;
+    font-size: 1.5rem; /* Larger font */
+    font-weight: bold;
+    animation: glow 2s infinite alternate;
+}
+
+.offers h2 {
+    color: #000; /* Heading should be dark */
+    text-shadow: none; /* No glow on this background */
+    margin-bottom: 20px;
+    font-size: 2.5rem;
+}
+
+.offers h2::after {
+    background-color: #000; /* Dark underline for heading */
+}
+
+.offers p {
+    max-width: 700px;
+    margin: 0 auto 30px;
+    font-size: 1.2rem;
+    line-height: 1.5;
+}
+
+
+/* --- TESTIMONIALS SECTION --- */
+.testimonials {
+    background: var(--dark-bg);
+}
+
+.testimonials h2 {
+    color: var(--secondary-color);
+    font-size: 2.5rem; /* Consistent heading size */
+}
+
+.testimonial-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.testimonial-card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border-color);
+    border-left: 5px solid var(--primary-color); /* Highlight with primary color */
+    border-radius: 12px;
+    padding: 30px;
+    backdrop-filter: blur(8px);
+    transition: 0.3s ease;
+    text-align: left;
+}
+
+.testimonial-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 0 20px rgba(255, 102, 0, 0.3);
+}
+
+.testimonial-card p {
+    font-style: italic;
+    color: var(--subtle-text);
+    margin-bottom: 15px;
+    font-size: 1rem;
+}
+
+.testimonial-card h4 {
+    font-weight: 600;
+    color: var(--light-text);
+    text-align: right;
+    font-size: 1.1rem;
+}
+
+.testimonial-card .stars {
+    text-align: right;
+    color: #ffd700; /* Gold color for stars */
+    font-size: 1.2rem;
+    margin-top: 5px;
+}
+
+/* --- CONTACT SECTION --- */
+.contact {
+    background: var(--mid-dark-bg);
+    padding-bottom: 70px; /* Ensure consistent bottom padding */
+}
+
+.contact h2 {
+    color: var(--secondary-color);
+    font-size: 2.5rem; /* Consistent heading size */
+    margin-bottom: 40px;
+}
+
+.contact-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 40px;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 0 30px rgba(0,0,0,0.3); /* Darker, more pronounced shadow */
+    text-align: left; /* Align contact details left */
+}
+
+.contact-details h3, .contact-form h3 {
+    color: var(--secondary-color);
+    font-size: 1.8rem;
+    margin-bottom: 25px;
+    text-align: center; /* Center these subheadings within their column */
+    text-shadow: 0 0 8px rgba(255, 204, 0, 0.3);
+}
+
+.contact-details p {
+    margin-bottom: 15px;
+    font-size: 1.1rem;
+    color: var(--subtle-text);
+    display: flex;
+    align-items: center;
+    justify-content: center; /* Center text and icon */
+}
+
+.contact-details i {
+    color: var(--primary-color);
+    margin-right: 15px;
+    width: 20px;
+    font-size: 1.2em;
+}
+
+.contact-form {
+    max-width: none; /* Override previous max-width to fill grid column */
+    margin: 0; /* Remove auto margin from previous theme */
+    display: flex;
+    flex-direction: column;
+    gap: 15px; /* More consistent spacing */
+    background: none; /* No background for form itself */
+    padding: 0; /* No padding for form itself */
+    box-shadow: none; /* No box shadow for form itself */
+}
+
+.contact-form input,
+.contact-form textarea {
+    padding: 14px 18px; /* Slightly more padding */
+    border: none;
+    border-radius: 8px;
+    outline: none;
+    font-size: 1rem;
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--light-text);
+    transition: border-color 0.3s ease, background-color 0.3s ease;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid var(--primary-color); /* Highlight focus with primary color */
+    box-shadow: 0 0 10px rgba(255, 102, 0, 0.5);
+}
+
+.contact-form input::placeholder,
+.contact-form textarea::placeholder {
+    color: #aaa;
+}
+
+.contact-form textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+.contact-form .btn {
+    align-self: center;
+    margin-top: 15px;
+    width: fit-content; /* Make button fit content */
+}
+
+.whatsapp-btn {
+    display: inline-flex;
+    align-items: center;
+    background-color: #25d366; /* WhatsApp green */
+    color: #fff;
+    padding: 12px 25px;
+    border-radius: 30px; /* More rounded */
+    text-decoration: none;
+    font-weight: bold;
+    margin-top: 25px; /* More space */
+    transition: 0.3s;
+    justify-content: center; /* Center content within button */
+}
+
+.whatsapp-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 15px rgba(37, 211, 102, 0.7); /* Green glow */
+}
+
+.whatsapp-btn i {
+    margin-right: 10px;
+    color: #fff;
+    font-size: 1.3em;
+}
+
+
+/* --- FOOTER --- */
+footer {
+    background: #000;
+    padding-top: 60px;
+    text-align: center;
+    color: var(--subtle-text);
+    border-top: 1px solid #222;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr; /* Adjusted column ratio */
+    gap: 40px;
+    padding-bottom: 40px;
+    text-align: left; /* Align content to left */
+}
+
+.footer-about img {
+    height: 50px;
+    margin-bottom: 15px; /* Space below logo */
+}
+
+.footer-about p {
+    margin-top: 15px;
+    color: #ccc;
+    font-size: 0.95rem;
+}
+
+.footer-links h4, .footer-social h4 {
+    font-size: 1.4rem; /* Slightly smaller for footer */
+    color: var(--secondary-color);
+    margin-bottom: 15px;
+    text-shadow: 0 0 5px rgba(255, 204, 0, 0.2);
+}
+
+.footer-links ul {
+    list-style: none;
+}
+
+.footer-links ul li a {
+    color: #ccc;
+    text-decoration: none;
+    margin-bottom: 8px; /* Tighter spacing */
+    display: inline-block;
+    transition: color 0.3s ease;
+}
+
+.footer-links ul li a:hover {
+    color: var(--primary-color);
+}
+
+.footer-social a {
+    color: #fff;
+    font-size: 1.6rem; /* Slightly larger icons */
+    margin-right: 18px; /* More space between icons */
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.footer-social a:hover {
+    color: var(--primary-color);
+    transform: scale(1.1);
+}
+
+.footer-bottom {
+    text-align: center;
+    padding: 20px 0;
+    border-top: 1px solid #444;
+    font-size: 0.9rem;
+    color: #bbb;
+}
+
+/* --- KEYFRAMES --- */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 10px #fff; }
+    to { text-shadow: 0 0 20px #000; }
+}
+
+/* --- RESPONSIVE DESIGN --- */
+@media (max-width: 992px) {
+    .container {
+        padding: 0 5%; /* Slightly more padding on smaller screens */
+    }
+    .hero-content h1 {
+        font-size: 3.2rem;
+    }
+    .features-grid, .testimonial-grid, .footer-content {
+        grid-template-columns: 1fr 1fr; /* 2 columns on medium screens */
+    }
+    .contact-wrapper {
+        grid-template-columns: 1fr; /* Single column for contact on medium screens */
+        padding: 30px;
+    }
+    .contact-details p {
+        justify-content: flex-start; /* Align left for single column */
+    }
+    .contact-details h3, .contact-form h3 {
+        text-align: left; /* Align subheadings left */
+    }
+    .contact-form .btn {
+        align-self: flex-start; /* Align button left */
+    }
+    .whatsapp-btn {
+        justify-content: flex-start; /* Align WhatsApp button left */
+    }
+}
+
+@media (max-width: 768px) {
+    h2 { font-size: 2.5rem; }
+    .hero-content h1 { font-size: 2.8rem; }
+    .hero-content p { font-size: 1.1rem; }
+    
+    header {
+        flex-direction: column;
+        gap: 15px;
+        padding: 10px 5%;
+    }
+    header nav a {
+        margin: 0 10px; /* Closer nav links */
+    }
+
+    section {
+        padding: 50px 0; /* Less padding for sections */
+    }
+
+    .btn {
+        font-size: 1rem;
+        padding: 12px 25px;
+    }
+    
+    .features-grid, .testimonial-grid {
+        grid-template-columns: 1fr; /* Single column for mobile */
+    }
+    
+    .offers {
+        font-size: 1.2rem;
+        padding: 30px 5%;
+    }
+    .offers h2 {
+        font-size: 2rem;
+    }
+
+    .product-grid {
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); /* Smaller cards */
+    }
+
+    .footer-content {
+        grid-template-columns: 1fr; /* Single column for footer on mobile */
+        text-align: center;
+    }
+    .footer-links ul {
+        padding-left: 0;
+    }
+    .footer-social {
+        margin-top: 20px;
+    }
+    .footer-links ul li a {
+        display: block; /* Make links block for better tapping */
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-content h1 {
+        font-size: 2.2rem;
+    }
+    .hero-content p {
+        font-size: 1rem;
+    }
+    h2 {
+        font-size: 2rem;
+    }
+    .feature-card i {
+        font-size: 3rem;
+    }
+    .product-grid {
+        grid-template-columns: 1fr; /* Stack products on very small screens */
+    }
+}
+ 
+/* Contact Section Styling */
+.contact {
+    padding: 60px 0;
+    text-align: center;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    margin-bottom: 30px;
+}
+
+.contact h2 {
+    font-size: 2.5em;
+    color: #ff8527;
+    margin-bottom: 20px;
+    position: relative;
+    padding-bottom: 10px;
+}
+
+.contact h2::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 3px;
+    background-color: #007bff; /* A nice blue accent */
+}
+
+.contact h3 {
+    font-size: 1.8em;
+    color: #555;
+    margin-top: 40px;
+    margin-bottom: 15px;
+}
+
+.contact-info p,
+.contact-alternate p {
+    font-size: 1.1em;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.contact-info p i,
+.contact-alternate p i {
+    margin-right: 10px;
+    color: #007bff;
+    font-size: 1.2em;
+}
+
+/* Contact Form Styling */
+.contact-form {
+    max-width: 500px;
+    margin: 30px auto;
+    padding: 20px;
+    background-color: #f9f9f9;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.contact-form input[type="text"],
+.contact-form input[type="tel"],
+.contact-form textarea {
+    width: calc(100% - 20px);
+    padding: 12px;
+    margin-bottom: 15px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 1em;
+    transition: border-color 0.3s ease;
+}
+
+.contact-form input[type="text"]:focus,
+.contact-form input[type="tel"]:focus,
+.contact-form textarea:focus {
+    border-color: #007bff;
+    outline: none;
+}
+
+.contact-form textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.contact-form .btn {
+    background-color: #007bff;
+    color: #fff;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 5px;
+    font-size: 1.1em;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.contact-form .btn:hover {
+    background-color: #0056b3;
+}
+
+/* OR Separator */
+.or-separator {
+    display: flex;
+    align-items: center;
+    text-align: center;
+    margin: 40px auto;
+    width: 80%;
+    max-width: 400px;
+    color: #888;
+}
+
+.or-separator::before,
+.or-separator::after {
+    content: '';
+    flex: 1;
+    border-bottom: 1px solid #ccc;
+}
+
+.or-separator:not(:empty)::before {
+    margin-right: .25em;
+}
+
+.or-separator:not(:empty)::after {
+    margin-left: .25em;
+}
+
+.or-separator span {
+    background-color: #fff;
+    padding: 0 10px;
+    font-weight: bold;
+}
+
+/* WhatsApp Button */
+.whatsapp-btn {
+    display: inline-flex; /* Use flexbox for icon and text alignment */
+    align-items: center;
+    background-color: #25D366; /* WhatsApp green */
+    color: #fff;
+    padding: 12px 25px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-size: 1.1em;
+    font-weight: bold;
+    margin-top: 20px;
+    transition: background-color 0.3s ease;
+}
+
+.whatsapp-btn:hover {
+    background-color: #1DA851;
+}
+
+.whatsapp-btn i {
+    margin-right: 10px;
+    font-size: 1.3em;
+}
+
+/* Font Awesome for Icons (add this in your HTML <head> if you want icons) */
+/* <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"> */
