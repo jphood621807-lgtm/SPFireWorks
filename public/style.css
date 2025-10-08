@@ -423,7 +423,7 @@ header nav a:hover {
     outline: none;
     font-size: 1rem;
     background: rgba(255, 255, 255, 0.08);
-    color: var(--light-text);
+    color: var(--mid-dark-bg);
     transition: border-color 0.3s ease, background-color 0.3s ease;
 }
 

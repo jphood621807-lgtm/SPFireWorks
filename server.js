@@ -15,7 +15,8 @@ app.use(express.static(path.join(__dirname, "public")));
 app.set("view engine", "ejs");
 
 // ====== MongoDB Connection ======
-mongoose.connect("mongodb://127.0.0.1:27017/fireworksDB")
+mongoose.connect("mongodb+srv://jphood621807_db_user:stKvCux2LmEwU674@spfireworks.odrzyku.mongodb.net/?retryWrites=true&w=majority&appName=spfireworks")
+//mongodb://127.0.0.1:27017/fireworksDB
   .then(() => console.log("✅ MongoDB Connected"))
   .catch(err => console.error(err));
 
