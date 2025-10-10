@@ -93,16 +93,23 @@ section {
 
 /* --- HEADER --- */
 header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 15px 8%;
+    width: 100%;
     position: sticky;
     top: 0;
     z-index: 1000;
     backdrop-filter: blur(12px);
     background: rgba(0, 0, 0, 0.4);
     border-bottom: 1px solid var(--border-color);
+}
+
+#nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    padding: 15px 8%;
+    box-sizing: border-box;
+    position: relative;
 }
 
 header .logo { /* Assuming you want the logo img directly as the link */
@@ -439,70 +446,97 @@ header nav a:hover {
     color: #aaa;
 }
 
-.contact-form textarea {
-    resize: vertical;
-    min-height: 120px;
-}
-
-.contact-form .btn {
-    align-self: center;
-    margin-top: 15px;
-    width: fit-content; /* Make button fit content */
-}
-
-.whatsapp-btn {
-    display: inline-flex;
-    align-items: center;
-    background-color: #25d366; /* WhatsApp green */
-    color: #fff;
-    padding: 12px 25px;
-    border-radius: 30px; /* More rounded */
-    text-decoration: none;
-    font-weight: bold;
-    margin-top: 25px; /* More space */
-    transition: 0.3s;
-    justify-content: center; /* Center content within button */
-}
-
-.whatsapp-btn:hover {
-    transform: scale(1.05);
-    box-shadow: 0 0 15px rgba(37, 211, 102, 0.7); /* Green glow */
-}
-
-.whatsapp-btn i {
-    margin-right: 10px;
-    color: #fff;
-    font-size: 1.3em;
-}
-
-
-/* --- FOOTER --- */
-footer {
-    background: #000;
-    padding-top: 60px;
-    text-align: center;
-    color: var(--subtle-text);
-    border-top: 1px solid #222;
-}
-
-.footer-content {
-    display: grid;
-    grid-template-columns: 1.5fr 1fr 1fr; /* Adjusted column ratio */
-    gap: 40px;
-    padding-bottom: 40px;
-    text-align: left; /* Align content to left */
-}
-
-.footer-about img {
-    height: 50px;
-    margin-bottom: 15px; /* Space below logo */
-}
-
-.footer-about p {
-    margin-top: 15px;
-    color: #ccc;
-    font-size: 0.95rem;
-}
+        /* --- CONTACT SECTION --- (Merged and improved for responsiveness) --- */
+        .contact {
+            background: var(--mid-dark-bg);
+            padding: 60px 0 70px 0;
+            text-align: center;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+        .contact h2 {
+            font-size: 2.5em;
+            color: var(--secondary-color);
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        .contact h2::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            bottom: 0;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background-color: var(--primary-color);
+        }
+        .contact h3 {
+            font-size: 1.8em;
+            color: var(--secondary-color);
+            margin-top: 40px;
+            margin-bottom: 15px;
+            text-align: center;
+            text-shadow: 0 0 8px rgba(255, 204, 0, 0.3);
+        }
+        .contact-details p {
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+            color: var(--subtle-text);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .contact-details i {
+            color: var(--primary-color);
+            margin-right: 15px;
+            width: 20px;
+            font-size: 1.2em;
+        }
+        .contact-form {
+            max-width: none;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            background: none;
+            padding: 0;
+            box-shadow: none;
+        }
+        .contact-form input,
+        .contact-form textarea {
+            padding: 14px 18px;
+            border: none;
+            border-radius: 8px;
+            outline: none;
+            font-size: 1rem;
+            background: rgba(255, 255, 255, 0.08);
+            color: var(--mid-dark-bg);
+            transition: border-color 0.3s ease, background-color 0.3s ease;
+            width: 100%;
+            box-sizing: border-box;
+        }
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid var(--primary-color);
+            box-shadow: 0 0 10px rgba(255, 102, 0, 0.5);
+        }
+        .contact-form input::placeholder,
+        .contact-form textarea::placeholder {
+            color: #aaa;
+        }
+        .contact-form textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+        .contact-form .btn {
+            align-self: center;
+            margin-top: 15px;
+            width: 100%;
+            min-width: 180px;
+            box-sizing: border-box;
+        }
 
 .footer-links h4, .footer-social h4 {
     font-size: 1.4rem; /* Slightly smaller for footer */
@@ -655,108 +689,34 @@ footer {
         font-size: 3rem;
     }
     .product-grid {
-        grid-template-columns: 1fr; /* Stack products on very small screens */
+        grid-template-columns: 1fr;
+        overflow-x: auto;
+        gap: 15px;
+    }
+    .features-grid, .testimonial-grid {
+        grid-template-columns: 1fr;
+        overflow-x: auto;
+        gap: 15px;
+    }
+    .btn, .contact-form .btn {
+        width: 100%;
+        min-width: 120px;
+        font-size: 1rem;
+        padding: 12px 0;
+    }
+    .contact-form input,
+    .contact-form textarea {
+        width: 100%;
+        font-size: 1rem;
+        padding: 12px 10px;
+    }
+    .card img {
+        height: auto;
+        max-width: 100%;
     }
 }
  
 /* Contact Section Styling */
-.contact {
-    padding: 60px 0;
-    text-align: center;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-    margin-bottom: 30px;
-}
-
-.contact h2 {
-    font-size: 2.5em;
-    color: #ff8527;
-    margin-bottom: 20px;
-    position: relative;
-    padding-bottom: 10px;
-}
-
-.contact h2::after {
-    content: '';
-    position: absolute;
-    left: 50%;
-    bottom: 0;
-    transform: translateX(-50%);
-    width: 60px;
-    height: 3px;
-    background-color: #007bff; /* A nice blue accent */
-}
-
-.contact h3 {
-    font-size: 1.8em;
-    color: #555;
-    margin-top: 40px;
-    margin-bottom: 15px;
-}
-
-.contact-info p,
-.contact-alternate p {
-    font-size: 1.1em;
-    margin-bottom: 10px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.contact-info p i,
-.contact-alternate p i {
-    margin-right: 10px;
-    color: #007bff;
-    font-size: 1.2em;
-}
-
-/* Contact Form Styling */
-.contact-form {
-    max-width: 500px;
-    margin: 30px auto;
-    padding: 20px;
-    background-color: #f9f9f9;
-    border-radius: 8px;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
-}
-
-.contact-form input[type="text"],
-.contact-form input[type="tel"],
-.contact-form textarea {
-    width: calc(100% - 20px);
-    padding: 12px;
-    margin-bottom: 15px;
-    border: 1px solid #ddd;
-    border-radius: 5px;
-    font-size: 1em;
-    transition: border-color 0.3s ease;
-}
-
-.contact-form input[type="text"]:focus,
-.contact-form input[type="tel"]:focus,
-.contact-form textarea:focus {
-    border-color: #007bff;
-    outline: none;
-}
-
-.contact-form textarea {
-    resize: vertical;
-    min-height: 100px;
-}
-
-.contact-form .btn {
-    background-color: #007bff;
-    color: #fff;
-    padding: 12px 25px;
-    border: none;
-    border-radius: 5px;
-    font-size: 1.1em;
-    cursor: pointer;
-    transition: background-color 0.3s ease;
-}
-
-.contact-form .btn:hover {
-    background-color: #0056b3;
-}
 
 /* OR Separator */
 .or-separator {
@@ -814,5 +774,56 @@ footer {
     font-size: 1.3em;
 }
 
+.hamburger {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 2.2rem;
+    color: var(--primary-color);
+    cursor: pointer;
+    margin-left: auto;
+    margin-right: 0;
+    z-index: 1001;
+}
+
+@media (max-width: 768px) {
+    #nav {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px 5%;
+    }
+    .logo {
+        margin-right: auto;
+        display: flex;
+        align-items: center;
+    }
+    .hamburger {
+        display: block;
+        margin-left: auto;
+        margin-right: 0;
+        position: relative;
+    }
+    .nav-links {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100vw;
+        background: var(--mid-dark-bg);
+        z-index: 999;
+        padding: 20px 0;
+        text-align: center;
+        box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+    }
+    .nav-links.active {
+        display: flex;
+    }
+    .nav-links a {
+        margin: 15px 0;
+        font-size: 1.2rem;
+    }
+}
 /* Font Awesome for Icons (add this in your HTML <head> if you want icons) */
 /* <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"> */

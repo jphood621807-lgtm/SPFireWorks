@@ -16,19 +16,32 @@
 <body>
 
     <header>
-        <div class="container " id="nav">
+        <div class="container" id="nav">
             <a href="/" class="logo"><img src="sp_logo.png" alt="SP Fireworks Logo" style="height: 60px;"></a>
-            <nav>
+            <button class="hamburger" aria-label="Toggle navigation" onclick="document.querySelector('.nav-links').classList.toggle('active')">
+                <i class="fas fa-bars"></i>
+            </button>
+            <nav class="nav-links">
                 <a href="#about">About</a>
                 <a href="#products">Products</a>
                 <a href="#testimonials">Reviews</a>
                 <a href="#contact">Contact</a>
-                <a href="https://wa.me/+918358891433">whtsapME</a>
+                <a href="https://wa.me/+918358891433">WhatsAppME</a>
             </nav>
         </div>
     </header>
 
-    <section class="hero">
+        <script>
+        // Optional: close menu when a link is clicked (for better UX)
+        document.addEventListener('DOMContentLoaded', function() {
+            document.querySelectorAll('.nav-links a').forEach(function(link) {
+                link.addEventListener('click', function() {
+                    document.querySelector('.nav-links').classList.remove('active');
+                });
+            });
+        });
+        </script>
+        <section class="hero">
         <div class="hero-content">
             <h1>Celebrate a Safe & Sparkling Diwali 🎆</h1>
             <p>The Best Quality Fireworks in Indore. Safe • Sparkling • Spectacular.</p>
@@ -65,47 +78,161 @@
             </div>
         </div>
     </section>
-
-    <section class="products" id="products">
+<section class="products" id="products">
         <div class="container">
             <h2>Our Bestsellers</h2>
             <div class="product-grid">
+
+                <div class="card"> 
+                    <img src="Turkeyladh.png" alt="Turkey ladh">
+                    <h3>Turkey Ladh</h3>
+                    <p>1 Bundle - ₹750 (50 pcs)</p>
+                </div>
+
+                <div class="card"> 
+                    <img src="10walachorsa.jpg" alt="10 wala chorsa">
+                    <h3>10 Wala Chorsa</h3>
+                    <p>₹5 / packet</p>
+                </div> 
+
                 <div class="card">
-                    <img src="https://images.unsplash.com/photo-1607813825159-48c84d565cc9?auto=format&fit=crop&w=600&q=80" alt="Sparklers">
-                    <h3>Sparklers (Phuljhadi)</h3>
-                    <p>₹120 / pack</p>
+                    <img src="12shotRangMahal.png" alt="12 Shot Rang Mahal">
+                    <h3>12 Shot Rang Mahal</h3>
+                    <p>₹250</p>
                 </div>
 
                 <div class="card">
-                    <img src="https://images.unsplash.com/photo-1571518576767-5d1a19aa2ff9?auto=format&fit=crop&w=600&q=80" alt="Flower Pots">
-                    <h3>Flower Pots (Anar)</h3>
-                    <p>₹180 / box</p>
+                    <img src="rasibam.jpg" alt="Sadam Rasibam">
+                    <h3>Sadam Rasibam</h3>
+                    <p>₹80 / pack</p>
                 </div>
+
                 <div class="card">
-                    <img src="https://plus.unsplash.com/premium_photo-1675237624869-83bfd447f526?auto=format&fit=crop&w=600&q=80" alt="Ground Spinner">
-                    <h3>Ground Spinner (Chakri)</h3>
-                    <p>₹150 / box</p>
+                    <img src="pop.jpg" alt="Pop">
+                    <h3>Pop</h3>
+                    <p>₹350</p>
                 </div>
+
                 <div class="card">
-                    <img src="https://images.unsplash.com/photo-1509475826633-fed577a2c71b?auto=format&fit=crop&w=600&q=80" alt="Rockets">
-                    <h3>Rockets</h3>
-                    <p>₹250 / pack</p>
+                    <img src="machis_mercury.jpg" alt="Machis Mercury">
+                    <h3>Machis Mercury</h3>
+                    <p>₹200</p>
                 </div>
+
                 <div class="card">
-                    <img src="rasibam.jpg" alt="Rockets">
-                    <h3>Rockets</h3>
-                    <p>₹250 / pack</p>
+                    <img src="machis.jpg" alt="Machis">
+                    <h3>Machis</h3>
+                    <p>₹180</p>
                 </div>
+
                 <div class="card">
-                    <img src="https://images.unsplash.com/photo-1545156942-735f4581dc41?auto=format&fit=crop&w=600&q=80" alt="Sky Shots">
-                    <h3>Fancy Sky Shots</h3>
-                    <p>₹550 / piece</p>
+                    <img src="16walachorsa.jpg" alt="16 Wala Chorsa">
+                    <h3>16 Wala Chorsa</h3>
+                    <p>₹---</p>
                 </div>
+
                 <div class="card">
-                    <img src="https://images.unsplash.com/photo-1598487333454-7226a312389d?auto=format&fit=crop&w=600&q=80" alt="Firecracker Strings">
-                    <h3>Firecracker Strings (Ladi)</h3>
-                    <p>₹400 / pack</p>
+                    <img src="ganga_jamuna.jpg" alt="Ganga Jamuna">
+                    <h3>Ganga Jamuna</h3>
+                    <p>1 Bundle - ₹700</p>
                 </div>
+
+                <div class="card">
+                    <img src="flower_pot_shivram.jpg" alt="Flower Pot Special Shivram">
+                    <h3>Flower Pot Special Shivram</h3>
+                    <p>₹400</p>
+                </div>
+
+                <div class="card">
+                    <img src="flower_pot_ashok.jpg" alt="Flower Pot Ashok (Anus)">
+                    <h3>Flower Pot Ashok (Anus)</h3>
+                    <p>1 Bundle - ₹850</p>
+                </div>
+
+                <div class="card">
+                    <img src="colore_koti_sarvana.jpg" alt="Colore Koti Sarvana">
+                    <h3>Colore Koti Sarvana</h3>
+                    <p>₹200</p>
+                </div>
+
+                <div class="card">
+                    <img src="whisling_rocket.jpg" alt="Whisling Rocket">
+                    <h3>Whisling Rocket</h3>
+                    <p>1 Piece - ₹240</p>
+                </div>
+
+                <div class="card">
+                    <img src="fancy_puppy.jpg" alt="Fancy Puppy">
+                    <h3>Fancy Puppy</h3>
+                    <p>1 Piece - ₹500</p>
+                </div>
+
+                <div class="card">
+                    <img src="chit_put_focus.jpg" alt="Chit Put Focus">
+                    <h3>Chit Put Focus</h3>
+                    <p>1 Bundle - ₹250</p>
+                </div>
+
+                <div class="card">
+                    <img src="saap.jpg" alt="Saap">
+                    <h3>Saap</h3>
+                    <p>1 Bundle - ₹350</p>
+                </div>
+
+                <div class="card">
+                    <img src="manoranjan_anil.jpg" alt="Manoranjan (Anil)">
+                    <h3>Manoranjan (Anil)</h3>
+                    <p>1 Bundle - ₹300</p>
+                </div>
+
+                <div class="card">
+                    <img src="ground_chakar_ashok.jpg" alt="Ground Chakar Ashok (Makury)">
+                    <h3>Ground Chakar Ashok (Makury)</h3>
+                    <p>1 Bundle - ₹350 | 1 Piece - ₹70</p>
+                </div>
+
+                <div class="card">
+                    <img src="ground_chakar_ben10.jpg" alt="Ground Chakar Special Ben 10">
+                    <h3>Ground Chakar Special Ben 10</h3>
+                    <p>1 Bundle - ₹500 | 1 Piece - ₹100</p>
+                </div>
+
+                <div class="card">
+                    <img src="ground_chakar_delax.jpg" alt="Ground Chakar Delax">
+                    <h3>Ground Chakar Delax</h3>
+                    <p>1 Bundle - ₹900 | 1 Piece - ₹200</p>
+                </div>
+
+                <div class="card">
+                    <img src="7shot_anil.jpg" alt="7 Shot (Anil)">
+                    <h3>7 Shot (Anil)</h3>
+                    <p>1 Bundle - ₹250</p>
+                </div>
+
+                <div class="card">
+                    <img src="2000ladh.jpg" alt="2000 Ladh">
+                    <h3>2000 Ladh</h3>
+                    <p>1 Piece - ₹600</p>
+                </div>
+
+                <div class="card">
+                    <img src="lagy_bomb_kachra.jpg" alt="Lagy Bomb Kachra">
+                    <h3>Lagy Bomb Kachra</h3>
+                    <p>₹500 (10 Pieces)</p>
+                </div>
+
+                <div class="card">
+                    <img src="red_bijli.jpg" alt="Red Bijli">
+                    <h3>Red Bijli</h3>
+                    <p>1 Piece - ₹40</p>
+                </div>
+
+                <div class="card">
+                    <img src="red_bijli_special.jpg" alt="Red Bijli Special">
+                    <h3>Red Bijli Special</h3>
+                    <p>1 Piece - ₹60</p>
+                </div>
+
             </div>
         </div>
     </section>
