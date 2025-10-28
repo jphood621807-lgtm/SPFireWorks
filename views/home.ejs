@@ -364,58 +364,7 @@
             </div>
         </div>
     </footer>
-    <!-- Product preview modal -->
-<div id="preview-modal" class="hidden fixed inset-0 bg-black/60 flex items-center justify-center z-50">
-  <div class="bg-white rounded-lg shadow-lg max-w-2xl w-full mx-3 relative">
-    <button id="close-modal" class="absolute top-2 right-3 text-xl font-bold">×</button>
-    <div class="p-4">
-      <h2 id="modal-name" class="text-xl font-semibold mb-1"></h2>
-      <p id="modal-price" class="text-sm text-gray-600 mb-3"></p>
-      <div id="modal-video" class="w-full aspect-video bg-black"></div>
-      <p id="modal-desc" class="text-sm text-gray-700 mt-3"></p>
-    </div>
-  </div>
-</div>
-
-<script>
-const modal = document.getElementById('preview-modal');
-const modalName = document.getElementById('modal-name');
-const modalPrice = document.getElementById('modal-price');
-const modalDesc = document.getElementById('modal-desc');
-const modalVideo = document.getElementById('modal-video');
-const closeModal = document.getElementById('close-modal');
-
-document.querySelectorAll('.product-card').forEach(card => {
-  card.addEventListener('click', () => {
-    modalName.textContent = card.dataset.name;
-    modalPrice.textContent = card.dataset.price;
-    modalDesc.textContent = card.dataset.desc;
-    modalVideo.innerHTML = '';
-
-    if (card.dataset.videoType === 'youtube') {
-      modalVideo.innerHTML = `<iframe width='100%' height='100%' src='${card.dataset.videoSrc}?autoplay=1' frameborder='0' allow='autoplay; encrypted-media' allowfullscreen></iframe>`;
-    } else {
-      modalVideo.innerHTML = `<video controls autoplay class='w-full h-full object-cover'><source src='${card.dataset.videoSrc}' type='video/mp4'></video>`;
-    }
-
-    modal.classList.remove('hidden');
-    document.body.style.overflow = 'hidden';
-  });
-});
-
-closeModal.addEventListener('click', () => {
-  modal.classList.add('hidden');
-  document.body.style.overflow = '';
-  modalVideo.innerHTML = ''; // stop playback
-});
-
-modal.addEventListener('click', e => {
-  if (e.target === modal) {
-    closeModal.click();
-  }
-});
-</script>
-
+    
 
 </body>
 </html>
